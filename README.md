@@ -22,13 +22,17 @@ Deletion is permanent and cannot be undone. / 删除不可恢复。
 
 ## Install / 安装
 
-From the DSH plugin market, search **Session direct delete** and install; or run:
+From the DSH plugin market, search **Session direct delete** and install.
+
+Or install the GitHub Release tarball directly:
 
 ```sh
-dsh plugin --profile desktop add m-session-delete
+dsh plugin --profile desktop add https://github.com/miaodz/m-session-delete/releases/latest/download/m-session-delete.tgz
 ```
 
-在 DSH 插件市场搜索 **会话直接删除** 安装，或执行上面的命令（Web profile 把 `desktop` 换成 `web`）。
+Development install from source: `dsh plugin --profile desktop add github:miaodz/m-session-delete`.
+
+在 DSH 插件市场搜索 **会话直接删除** 安装，或执行上面的 Release 压缩包安装命令（Web profile 把 `desktop` 换成 `web`）。
 
 This release targets DeepSeek Harness `0.4.0-rc.1` and the `0.4.x` line (`engines.dsh: ^0.4.0-rc.1`). / 本版本面向 DeepSeek Harness `0.4.0-rc.1` 及 `0.4.x`。
 
@@ -55,6 +59,7 @@ The buttons and menu item disappear. Sessions already deleted stay deleted. / �
 - DSH `0.4.0-rc.1` (tested on the Desktop profile). / 已在 Desktop profile 的 `0.4.0-rc.1` 上验证。
 - Uses the official `sidebar.workspaces.session.row.action`, `sidebar.workspaces.session.menu.item`, and `shell.overlay` slots plus a local `connection.fetch` route. / 使用官方槽位与本地路由，不修改 DSH 安装包或其他插件源码。
 - Does not require project/task plugins. / 不依赖「项目」等插件。
+- Source: <https://github.com/miaodz/m-session-delete>. / 源码仓库：<https://github.com/miaodz/m-session-delete>。
 
 ## Development / 开发
 
