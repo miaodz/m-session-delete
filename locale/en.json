@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session direct delete",
+    "description": "Adds a trash button to each session row in the left Workspaces sidebar and a Delete session item to the session actions menu. Confirming deletes the local session record and search index directly instead of archiving; running sessions must be stopped first."
+  }
+}

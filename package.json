@@ -1,0 +1,61 @@
+{
+  "name": "m-session-delete",
+  "version": "1.0.0",
+  "description": "Direct session deletion for the DeepSeek Harness Workspaces sidebar: a hover trash button, a session-menu item, and a confirmation dialog that deletes the local session record and search index instead of archiving.",
+  "type": "module",
+  "license": "MIT",
+  "author": "miaodz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miaodz/m-session-delete.git"
+  },
+  "homepage": "https://github.com/miaodz/m-session-delete#readme",
+  "bugs": {
+    "url": "https://github.com/miaodz/m-session-delete/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "session",
+    "sidebar",
+    "delete"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "LICENSE",
+    "icon.svg",
+    "assets"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  }
+}
