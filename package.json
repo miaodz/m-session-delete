@@ -1,6 +1,6 @@
 {
   "name": "m-session-delete",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Direct session deletion for the DeepSeek Harness Workspaces sidebar: a hover trash button, a session-menu item, and a confirmation dialog that deletes the local session record and search index instead of archiving.",
   "type": "module",
   "license": "MIT",

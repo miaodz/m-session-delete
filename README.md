@@ -14,9 +14,9 @@ A small DeepSeek Harness plugin that adds **direct session deletion** to the lef
 
 ## How it deletes / 删除行为
 
-Confirming removes the session's directory under `$DSH_HOME/sessions` (the conversation log and lock), clears its pin/archive references, emits the standard `api-session/removed` event, and hides a still-live session from list/search until the next Host start. It does **not** remove the workspace folder or files the session created.
+Confirming first calls DSH's official `workspaceRegistry.deleteSession` API: it stops live work, removes the stored history of the session and its subagent/side-conversation descendants, and drops them from workspace accounts plus the archive and pin sets. If the session is still loaded in the current Host, its live Agent holds the write handle and the official API refuses; the plugin then falls back to removing the stored files and clearing workspace/archive/pin references for that session and its subagent/side descendants, and hides the removed ids from list/search for the rest of this Host process. Projection-cache entries for removed ids are cleaned in both paths. It does **not** remove the workspace folder or files the session created.
 
-确认后会删除 `$DSH_HOME/sessions` 下该会话的目录（对话记录与锁文件），清除置顶/归档引用，发出标准 `api-session/removed` 事件，并在当前 Host 进程内把仍存活的会话从列表和搜索中隐藏。**不会**删除工作区文件夹或会话中创建的文件。
+确认后先调用 DSH 官方的 `workspaceRegistry.deleteSession` 接口：停止仍在进行的工作，删除该会话及其子代理/侧会话的存储记录，并从工作区归属、归档集合和置顶集合中移除。如果该会话仍加载在当前 Host 里，存活的 Agent 占用写句柄会让官方接口拒绝；此时插件会回退为删除存储文件、清理该会话及其子代理/侧会话的工作区/归档/置顶引用，并在当前 Host 进程内把它们从列表和搜索中隐藏。两条路径都会清理被删会话 ID 的投影缓存。**不会**删除工作区文件夹或会话中创建的文件。
 
 Deletion is permanent and cannot be undone. / 删除不可恢复。
 

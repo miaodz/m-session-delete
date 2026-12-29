@@ -126,7 +126,7 @@ window.__ModuleLoader__.load({
           h('button', { type: 'button', className: 'msd-icon-btn', 'aria-label': '关闭删除会话', title: '关闭', onClick: close }, h(CloseIcon, null))),
         h('div', { className: 'msd-dialog-body' },
           h('p', { className: 'msd-lead' }, request.title ? `删除「${request.title}」的对话内容？` : '删除这个会话的对话内容？'),
-          h('p', { className: 'msd-hint' }, '会从本机直接删除会话记录与搜索索引，不走归档；删除后无法恢复。'),
+          h('p', { className: 'msd-hint' }, '会从本机永久删除该会话及其子代理/侧会话的记录，并清理工作区、归档与置顶引用，不走归档；删除后无法恢复。'),
           request.error ? h('p', { className: 'msd-error', role: 'alert' }, request.error) : null),
         h('div', { className: 'msd-actions' },
           h('button', { type: 'button', className: 'msd-btn', disabled: busy, onClick: close }, '取消'),
